@@ -40,11 +40,12 @@ trajectory:
       title: Laurea Magistrale in Ingegneria Informatica
       place: Università di Modena e Reggio Emilia
       text: >-
-        Curriculum Data Engineering & Analytics, iniziata a settembre 2025. Laurea prevista a dicembre 2026.
+        Curriculum Data Engineering & Analytics, iniziata a settembre 2025. Laurea prevista a dicembre 2026,
+        con una tesi sul deep learning spiegabile per il monitoraggio predittivo dei processi.
 
 work:
   intro: >-
-    Sette progetti, ognuno con la sua valutazione e i suoi limiti messi per iscritto. I numeri vengono
+    Otto progetti, ognuno con la sua valutazione e i suoi limiti messi per iscritto. I numeri vengono
     dai repository, non dalla memoria.
   featured: In evidenza
   upcoming: In arrivo

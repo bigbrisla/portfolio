@@ -1,0 +1,343 @@
+---
+/**
+ * A flipbook of the thesis: pre-rendered page images (scripts/render-thesis.mjs)
+ * turned with StPageFlip. Drag a corner or swipe to turn, click a page edge,
+ * or use the buttons, the slider, the chapter list and the arrow keys.
+ * Pages load a few at a time around the one being read.
+ */
+import en from '@/data/thesis-en.json';
+import it from '@/data/thesis-it.json';
+import { getLocale, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  /** folder under public/thesis/ */
+  src: 'en' | 'it';
+  chapters: { title: string; page: number }[];
+  /** the other language's edition, if any */
+  alt?: { src: 'en' | 'it'; label: string };
+}
+const { src, chapters, alt } = Astro.props;
+const manifest = { en, it }[src];
+const t = useTranslations(getLocale(Astro.url)).book;
+const pad = (n: number) => String(n).padStart(3, '0');
+const pages = Array.from({ length: manifest.pages }, (_, i) => `/thesis/${src}/${pad(i + 1)}.webp`);
+const EAGER = 3;
+---
+
+<section class="book" id="read" aria-labelledby="book-title" data-book>
+  <header class="book__head">
+    <div>
+      <p class="label">{t.kicker}</p>
+      <h2 id="book-title" class="book__title display">
+        {t.title}
+      </h2>
+    </div>
+    <p class="book__hint">{t.hint}</p>
+  </header>
+
+  <div class="book__frame" data-frame>
+    <div class="book__stage" tabindex="0" aria-label={t.stage} data-stage>
+      <div class="book__flip" data-flip>
+        {pages.map((href, i) => (
+          <div class="book__page" data-density={i === 0 ? 'hard' : 'soft'}>
+            <img
+              src={i < EAGER ? href : undefined}
+              data-src={href}
+              alt={`${t.page} ${i + 1}`}
+              width={manifest.width}
+              height={manifest.height}
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="book__bar">
+      <button class="book__btn" type="button" data-prev aria-label={t.prev}>
+        ←
+      </button>
+      <input
+        class="book__range"
+        type="range"
+        min="1"
+        max={manifest.pages}
+        value="1"
+        aria-label={t.goto}
+        data-range
+      />
+      <button class="book__btn" type="button" data-next aria-label={t.next}>
+        →
+      </button>
+      <span class="book__count mono" aria-live="polite" data-count>
+        1 / {manifest.pages}
+      </span>
+      <select class="book__select" aria-label={t.chapters} data-chapters>
+        <option value="">{t.chapters}</option>
+        {chapters.map((c) => (
+          <option value={c.page}>{c.title}</option>
+        ))}
+      </select>
+      <button class="book__btn book__btn--wide" type="button" data-full hidden>
+        {t.fullscreen}
+      </button>
+      <span class="book__links">
+        <a class="book__link" href={`/thesis/${src}/thesis.pdf`} download="Bedogni_thesis.pdf">
+          PDF ↓
+        </a>
+        {alt && (
+          <a
+            class="book__link"
+            href={`/thesis/${alt.src}/thesis.pdf`}
+            download={`Bedogni_thesis_${alt.src}.pdf`}
+          >
+            {alt.label} ↓
+          </a>
+        )}
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { PageFlip } from 'page-flip/dist/js/page-flip.module.js';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-book]')) {
+    const frame = root.querySelector<HTMLElement>('[data-frame]')!;
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const el = root.querySelector<HTMLElement>('[data-flip]')!;
+    const range = root.querySelector<HTMLInputElement>('[data-range]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const chapters = root.querySelector<HTMLSelectElement>('[data-chapters]')!;
+    const full = root.querySelector<HTMLButtonElement>('[data-full]')!;
+    const pages = [...el.querySelectorAll<HTMLElement>('.book__page')];
+    const imgs = pages.map((p) => p.querySelector('img')!);
+    const total = pages.length;
+    const first = imgs[0];
+
+    // Load the pages around `i` (a spread shows two, a turn reveals two more).
+    const load = (i: number) => {
+      for (let j = Math.max(0, i - 2); j <= Math.min(total - 1, i + 5); j++) {
+        const img = imgs[j];
+        if (!img.getAttribute('src')) img.src = img.dataset.src!;
+      }
+    };
+
+    const start = () => {
+      const w = first.naturalWidth || Number(first.getAttribute('width'));
+      const h = first.naturalHeight || Number(first.getAttribute('height'));
+      const book = new PageFlip(el, {
+        width: w / 2,
+        height: h / 2,
+        size: 'stretch',
+        minWidth: 280,
+        maxWidth: 620,
+        minHeight: 360,
+        maxHeight: 1600,
+        showCover: true,
+        usePortrait: true,
+        mobileScrollSupport: true,
+        maxShadowOpacity: 0.35,
+        flippingTime: 700,
+        showPageCorners: true,
+      });
+      book.loadFromHTML(pages);
+
+      const show = (i: number) => {
+        load(i);
+        const spread = book.getOrientation() === 'landscape' && i > 0 && i < total - 1;
+        count.textContent = `${spread ? `${i + 1}–${i + 2}` : i + 1} / ${total}`;
+        range.value = String(i + 1);
+        let current = '';
+        for (const o of chapters.options)
+          if (o.value && Number(o.value) - 1 <= i + (spread ? 1 : 0)) current = o.value;
+        chapters.value = current;
+      };
+      const go = (page: number) => {
+        const i = Math.min(total - 1, Math.max(0, page - 1));
+        load(i);
+        // a short hop animates, a long jump just opens the book there
+        if (Math.abs(i - book.getCurrentPageIndex()) <= 2) book.flip(i);
+        else book.turnToPage(i);
+        show(book.getCurrentPageIndex());
+      };
+
+      book.on('flip', (e) => show(Number(e.data)));
+      book.on('changeOrientation', () => show(book.getCurrentPageIndex()));
+      show(0);
+
+      root.querySelector('[data-prev]')!.addEventListener('click', () => book.flipPrev());
+      root.querySelector('[data-next]')!.addEventListener('click', () => book.flipNext());
+      range.addEventListener('input', () => load(Number(range.value) - 1));
+      range.addEventListener('change', () => go(Number(range.value)));
+      chapters.addEventListener('change', () => chapters.value && go(Number(chapters.value)));
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') book.flipNext();
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') book.flipPrev();
+        else if (e.key === 'Home') go(1);
+        else if (e.key === 'End') go(total);
+        else return;
+        e.preventDefault();
+      });
+
+      if (document.fullscreenEnabled) {
+        full.hidden = false;
+        full.addEventListener('click', () =>
+          document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen(),
+        );
+        document.addEventListener('fullscreenchange', () => {
+          full.setAttribute('aria-pressed', String(document.fullscreenElement === frame));
+          requestAnimationFrame(() => book.update());
+        });
+      }
+    };
+
+    if (first.complete && first.naturalWidth) start();
+    else first.addEventListener('load', start, { once: true });
+  }
+</script>
+
+<style>
+  .book {
+    display: grid;
+    gap: var(--s-5);
+    margin-top: var(--s-9);
+    scroll-margin-top: 5rem;
+  }
+  .book__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-6);
+  }
+  .book__title {
+    margin-top: var(--s-2);
+    font-size: var(--step-4);
+    line-height: 1;
+  }
+  .book__hint {
+    max-width: 44ch;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .book__frame {
+    display: grid;
+    gap: var(--s-4);
+    padding: clamp(0.75rem, 3vw, 2.5rem) clamp(0.5rem, 3vw, 2.5rem) var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background-color: var(--bg-sunken);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .book__frame:fullscreen {
+    align-content: center;
+    padding: var(--s-4);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .book__stage {
+    /* two pages side by side never taller than the viewport (page ratio 1000:1295) */
+    width: min(100%, calc((100svh - 12rem) * 1.544));
+    margin-inline: auto;
+    border-radius: var(--radius-m);
+    outline-offset: 6px;
+  }
+  .book__frame:fullscreen .book__stage {
+    width: min(100%, calc((100vh - 6rem) * 1.544));
+  }
+  /* before the script runs, show only the cover */
+  .book__flip:not(:global(.stf__parent)) .book__page:not(:first-child) {
+    display: none;
+  }
+  .book__flip:not(:global(.stf__parent)) .book__page:first-child {
+    width: min(50%, 620px);
+    margin-inline: auto;
+  }
+
+  .book__page {
+    overflow: hidden;
+    background: #fcfcfa;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  .book__page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .book__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2) var(--s-3);
+  }
+  .book__btn,
+  .book__select,
+  .book__link {
+    min-height: 2.5rem;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .book__btn {
+    min-width: 2.5rem;
+  }
+  .book__btn:hover,
+  .book__link:hover,
+  .book__select:hover {
+    border-color: var(--signal);
+  }
+  .book__range {
+    flex: 1 1 12rem;
+    max-width: 22rem;
+    accent-color: var(--signal);
+  }
+  .book__count {
+    min-width: 7ch;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+  }
+  .book__select {
+    max-width: 16rem;
+  }
+  .book__links {
+    display: flex;
+    gap: var(--s-2);
+  }
+  .book__link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .book__btn--wide {
+      display: none;
+    }
+    .book__range {
+      order: 10;
+      flex-basis: 100%;
+      max-width: none;
+    }
+    .book__select {
+      max-width: 100%;
+    }
+  }
+</style>

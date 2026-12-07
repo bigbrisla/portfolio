@@ -93,5 +93,18 @@
     "more": "More projects",
     "prev": "Previous",
     "next": "Next"
+  },
+  "book": {
+    "kicker": "The full text",
+    "title": "Read the thesis",
+    "hint": "Drag a corner or swipe to turn the page, or use the arrow keys. The slider and the chapter list jump anywhere.",
+    "stage": "Thesis pages. Use the left and right arrow keys to turn.",
+    "page": "Page",
+    "prev": "Previous page",
+    "next": "Next page",
+    "goto": "Go to page",
+    "chapters": "Chapters",
+    "fullscreen": "Full screen",
+    "read": "Read the thesis"
   }
 }

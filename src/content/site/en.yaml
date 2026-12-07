@@ -40,11 +40,12 @@ trajectory:
       title: MSc in Computer Engineering
       place: University of Modena and Reggio Emilia
       text: >-
-        Data Engineering & Analytics track, started in September 2025. Graduation expected in December 2026.
+        Data Engineering & Analytics track, started in September 2025. Graduation expected in December 2026,
+        with a thesis on explainable deep learning for predictive process monitoring.
 
 work:
   intro: >-
-    Seven projects, each with its evaluation and its limits written down. The numbers come from the
+    Eight projects, each with its evaluation and its limits written down. The numbers come from the
     repositories, not from memory.
   featured: Featured
   upcoming: Coming soon

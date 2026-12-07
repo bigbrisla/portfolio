@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Glyph from './Glyph.astro';
+import ThesisBook from './ThesisBook.astro';
 import { getProjects, slugOf, type Project } from '@/lib/projects';
 import { getLocale, localizedPath, useTranslations } from '@/i18n/utils';
 
@@ -34,6 +35,11 @@ const toc = headings.filter((h) => h.depth === 2);
     <h1 class="case__title display">{d.title}</h1>
     <p class="case__pitch">{d.pitch}</p>
     <div class="case__actions">
+      {d.book && (
+        <a class="btn btn--primary" href="#read">
+          {t.book.read} ↓
+        </a>
+      )}
       {d.repo && (
         <a class="btn btn--primary" href={d.repo} rel="noopener">
           GitHub ↗
@@ -88,6 +94,11 @@ const toc = headings.filter((h) => h.depth === 2);
                 <a href={`#${h.slug}`}>{h.text}</a>
               </li>
             ))}
+            {d.book && (
+              <li>
+                <a href="#read">{t.book.read}</a>
+              </li>
+            )}
           </ol>
         </nav>
       )}
@@ -106,6 +117,12 @@ const toc = headings.filter((h) => h.depth === 2);
       <Content />
     </div>
   </div>
+
+  {d.book && (
+    <div class="container">
+      <ThesisBook src={d.book.src} chapters={d.book.chapters} alt={d.book.alt} />
+    </div>
+  )}
 
   <nav class="case__pager container" aria-label={t.case.more}>
     <a href={localizedPath(`/projects/${slugOf(prev)}`, locale)} rel="prev">

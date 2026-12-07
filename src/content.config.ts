@@ -32,6 +32,14 @@ const projects = defineCollection({
         .default([]),
       /** Repo files the numbers come from (for review; not rendered). */
       sources: z.array(z.string()).default([]),
+      /** A document to read as a flipbook on the page (pages in public/thesis/<src>/, see scripts/render-thesis.mjs). */
+      book: z
+        .object({
+          src: z.enum(['en', 'it']),
+          chapters: z.array(z.object({ title: z.string(), page: z.number() })).default([]),
+          alt: z.object({ src: z.enum(['en', 'it']), label: z.string() }).optional(),
+        })
+        .optional(),
       /** Set when the text was inferred from code rather than a README; listed in CONTENT_TODO.md. */
       needsReview: z.boolean().default(false),
       draft: z.boolean().default(false),

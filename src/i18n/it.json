@@ -93,5 +93,18 @@
     "more": "Altri progetti",
     "prev": "Precedente",
     "next": "Successivo"
+  },
+  "book": {
+    "kicker": "Il testo completo",
+    "title": "Sfoglia la tesi",
+    "hint": "Trascina un angolo o scorri col dito per girare pagina, oppure usa le frecce della tastiera. Lo slider e l'elenco dei capitoli saltano dove vuoi.",
+    "stage": "Pagine della tesi. Usa le frecce sinistra e destra per girare pagina.",
+    "page": "Pagina",
+    "prev": "Pagina precedente",
+    "next": "Pagina successiva",
+    "goto": "Vai alla pagina",
+    "chapters": "Capitoli",
+    "fullscreen": "Schermo intero",
+    "read": "Sfoglia la tesi"
   }
 }

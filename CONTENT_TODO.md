@@ -27,7 +27,9 @@ Regola: nessun dato inventato. Se manca, resta segnaposto e finisce qui.
 ### Correzioni applicate
 
 - [x] Il lavoro OMOP / schema matching è un **progetto universitario, non la tesi**. L'ho tolto dalla Traiettoria, la sezione "Tesi" è diventata "Ricerca" / "Research" e la pagina del progetto non parla più di tesi né di relatore. La sezione mantiene l'ancora `#thesis` per non rompere i link interni.
-- [ ] Se più avanti vuoi aggiungere la tesi vera (argomento e relatore), basta un nuovo punto in `trajectory.steps` di `src/content/site/*.yaml`.
+- [x] Tesi magistrale aggiunta (2026-12-07): progetto `predictive-process-monitoring` (in evidenza, primo della griglia) con il libro sfogliabile. Le pagine si rigenerano con `node scripts/render-thesis.mjs <pdf> <it|en>`.
+- [ ] Tesi: il frontespizio mostra la matricola (214770). Se non la vuoi pubblica, va tolta dal PDF prima di rigenerare le pagine.
+- [ ] Tesi: confermare che la versione inglese (`thesis/build/main.pdf`) è quella da mostrare nella pagina EN.
 
 ### Testi scritti da me da confermare (sezioni della home)
 
