@@ -53,7 +53,9 @@ const site = defineCollection({
     hero: z.object({ role: text, line: text, ctaWork: text, ctaContact: text, location: text }),
     trajectory: z.object({
       intro: text,
-      steps: z.array(z.object({ when: text, title: text, place: text, text })),
+      steps: z.array(
+        z.object({ when: text, title: text, place: text, text, badge: text.optional() }),
+      ),
     }),
     work: z.object({
       intro: text,

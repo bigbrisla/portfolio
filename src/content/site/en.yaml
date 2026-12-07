@@ -38,10 +38,12 @@ trajectory:
         Google Cloud.
     - when: Dec 2026
       title: MSc in Computer Engineering
+      badge: 8 months early
       place: University of Modena and Reggio Emilia
       text: >-
-        Data Engineering & Analytics track, started in September 2025. Graduation expected in December 2026,
-        with a thesis on explainable deep learning for predictive process monitoring.
+        Data Engineering & Analytics track. Started in September 2025 and completed in December 2026, eight
+        months ahead of schedule and alongside work at OT Consulting, with a thesis on explainable deep
+        learning for predictive process monitoring.
 
 work:
   intro: >-

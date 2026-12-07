@@ -38,10 +38,12 @@ trajectory:
         su Google Cloud.
     - when: Dic 2026
       title: Laurea Magistrale in Ingegneria Informatica
+      badge: 8 mesi in anticipo
       place: Università di Modena e Reggio Emilia
       text: >-
-        Curriculum Data Engineering & Analytics, iniziata a settembre 2025. Laurea prevista a dicembre 2026,
-        con una tesi sul deep learning spiegabile per il monitoraggio predittivo dei processi.
+        Curriculum Data Engineering & Analytics. Iniziata a settembre 2025 e conclusa a dicembre 2026, con
+        otto mesi di anticipo e in parallelo al lavoro in OT Consulting, con una tesi sul deep learning
+        spiegabile per il monitoraggio predittivo dei processi.
 
 work:
   intro: >-

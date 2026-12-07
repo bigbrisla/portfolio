@@ -83,4 +83,4 @@ One process family (loan applications from a Dutch bank), two logs. The outcome 
 
 ## Context
 
-Master's thesis in Computer Engineering (Data Engineering & Analytics) at the University of Modena and Reggio Emilia, supervised by Prof. Franco Francia, academic year 2025/2026. The officially submitted version is in Italian; the book below is the English edition of the same text.
+Master's thesis in Computer Engineering (Data Engineering & Analytics) at the University of Modena and Reggio Emilia, supervised by Prof. Franco Francia, academic year 2025/2026. I completed the degree in December 2026, eight months ahead of schedule, while working at OT Consulting. The officially submitted version is in Italian; the book below is the English edition of the same text.

@@ -1,6 +1,9 @@
 ---
 interface Props {
-  copy: { intro: string; steps: { when: string; title: string; place: string; text: string }[] };
+  copy: {
+    intro: string;
+    steps: { when: string; title: string; place: string; text: string; badge?: string }[];
+  };
 }
 const { copy } = Astro.props;
 ---
@@ -13,7 +16,10 @@ const { copy } = Astro.props;
   {copy.steps.map((s, i) => (
     <li class="traj__step" data-reveal style={`--reveal-i: ${i}`}>
       <span class="traj__node" aria-hidden="true" />
-      <p class="traj__when mono">{s.when}</p>
+      <p class="traj__when mono">
+        {s.when}
+        {s.badge && <span class="traj__badge">{s.badge}</span>}
+      </p>
       <h3 class="traj__title">{s.title}</h3>
       <p class="traj__place">{s.place}</p>
       <p class="traj__text">{s.text}</p>
@@ -64,7 +70,18 @@ const { copy } = Astro.props;
     box-shadow: 0 0 0 5px var(--signal-soft);
   }
   .traj__when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
     color: var(--signal);
+  }
+  .traj__badge {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--signal-soft);
+    color: var(--signal-strong);
+    font-size: 0.78rem;
   }
   .traj__title {
     font-family: var(--font-display);

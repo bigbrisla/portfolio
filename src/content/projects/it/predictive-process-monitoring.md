@@ -83,4 +83,4 @@ Una sola famiglia di processi (richieste di prestito di una banca olandese), due
 
 ## Contesto
 
-Tesi di laurea magistrale in Ingegneria Informatica (Data Engineering & Analytics) all'Università di Modena e Reggio Emilia, relatore Prof. Franco Francia, anno accademico 2025/2026. Qui sotto la versione consegnata, in italiano.
+Tesi di laurea magistrale in Ingegneria Informatica (Data Engineering & Analytics) all'Università di Modena e Reggio Emilia, relatore Prof. Franco Francia, anno accademico 2025/2026. Ho concluso la laurea a dicembre 2026, con otto mesi di anticipo, lavorando nel frattempo in OT Consulting. Qui sotto la versione consegnata, in italiano.
