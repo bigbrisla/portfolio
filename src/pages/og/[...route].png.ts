@@ -11,7 +11,7 @@ export const getStaticPaths = (async () => {
     paths.push({
       params: { route: locale },
       props: {
-        kicker: locale === 'it' ? 'Portfolio · Reggio Emilia' : 'Portfolio · Reggio Emilia, IT',
+        kicker: locale === 'it' ? 'Portfolio - Reggio Emilia' : 'Portfolio - Reggio Emilia, IT',
         title: 'Riccardo Bedogni',
         subtitle: t.meta.ogLine,
         seed: 'og-home',
@@ -22,7 +22,7 @@ export const getStaticPaths = (async () => {
       paths.push({
         params: { route: `${locale}/${slugOf(p)}` },
         props: {
-          kicker: p.data.kind,
+          kicker: p.data.kind.replaceAll(' · ', ' - '),
           title: p.data.title,
           subtitle: p.data.metrics[0]
             ? `${p.data.metrics[0].value} — ${p.data.metrics[0].label}`

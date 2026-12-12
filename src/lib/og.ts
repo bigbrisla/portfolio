@@ -200,7 +200,7 @@ export async function renderOg(opts: {
             h(
               'div',
               { fontFamily: 'Mono', fontSize: 20, color: C.muted },
-              isName ? 'riccardo-bedogni.pages.dev' : 'Riccardo Bedogni · Portfolio',
+              isName ? 'riccardo-bedogni.pages.dev' : 'Riccardo Bedogni - Portfolio',
             ),
           ]),
         ],
